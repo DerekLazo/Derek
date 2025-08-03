@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1 año 10 meses</title>
+<style>
+  body {
+    background: url('https://i.imgur.com/2WtskpN.png') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    text-align: center;
+    padding: 50px;
+    overflow-x: hidden;
+  }
+  canvas#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .floating-up {
+    position: fixed;
+    bottom: -100px;
+    animation: moveUp 10s linear infinite;
+    width: 60px;
+    z-index: 1;
+  }
+  @keyframes moveUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+  }
+  .bottom-static {
+    width: 80px;
+    margin: 10px;
+  }
+  #contador, #frase {
+    font-size: 1.2em;
+    margin: 15px;
+  }
+</style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <h1>💖 1 año 10 meses 💖</h1>
+  <p>
+    Aunque la distancia nos separe, mi corazón sigue latiendo por ti cada día. <br>
+    Gracias por estos dos años de amor, paciencia y sueños compartidos. <br>
+    Espero que pronto podamos abrazarnos y reír juntos de nuevo. ❤️
+  </p>
+  <div class="special">"El amor de mi vida"</div>
+  <div id="contador"></div>
+  <div id="frase"></div>
+  <div style="margin: 20px auto; max-width: 600px;">
+    <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
+      src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/derek-lazo-chavez/para-el-amor-de-mi-vida-madylin&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true">
+    </iframe>
+  </div>
+  <script>
+    const inicio = new Date('2023-10-04');
+    const ahora = new Date();
+    const dias = Math.floor((ahora - inicio) / (1000 * 60 * 60 * 24));
+    document.getElementById('contador').innerText = `Han pasado ${dias} días desde que empezó nuestra historia ❤️`;
+
+    const frases = [
+      "Eres mi razón de sonreír 😊",
+      "Te extraño más de lo que imaginas 💭",
+      "Cada día te amo más ❤️",
+      "Nuestro amor no tiene fronteras 🌍"
+    ];
+    const colores = ["#ff8080", "#80dfff", "#ffff99", "#b3ffb3"];
+    let indice = 0;
+    setInterval(() => {
+      const fraseEl = document.getElementById('frase');
+      fraseEl.innerHTML = `<b style='color:${colores[indice]}'>${frases[indice]}</b>`;
+      indice = (indice + 1) % frases.length;
+    }, 4000);
+
+    // Flotantes con nuevas imágenes
+    for (let i = 0; i < 8; i++) {
+      let img1 = document.createElement('img');
+      img1.src = 'https://i.imgur.com/zBh4R1J.png';
+      img1.className = 'floating-up';
+      img1.style.left = Math.random() * 100 + '%';
+      img1.style.animationDelay = (Math.random() * 10) + 's';
+      document.body.appendChild(img1);
+
+      let img2 = document.createElement('img');
+      img2.src = 'https://i.imgur.com/SG51Prx.png';
+      img2.className = 'floating-up';
+      img2.style.left = Math.random() * 100 + '%';
+      img2.style.animationDelay = (Math.random() * 10) + 's';
+      document.body.appendChild(img2);
+
+      let img3 = document.createElement('img');
+      img3.src = 'https://i.imgur.com/Pikjq9C.png';
+      img3.className = 'floating-up';
+      img3.style.left = Math.random() * 100 + '%';
+      img3.style.animationDelay = (Math.random() * 10) + 's';
+      document.body.appendChild(img3);
+    }
+
+    // Copos de nieve animados
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function createParticles() {
+      for(let i=0; i<50; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 3 + 1,
+          speedY: Math.random() * 1 + 0.5,
+          color: 'rgba(255,255,255,0.8)'
+        });
+      }
+    }
+    function animate() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for(let p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        p.y -= p.speedY;
+        if(p.y < -p.size) {
+          p.y = canvas.height + p.size;
+          p.x = Math.random() * canvas.width;
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    createParticles();
+    animate();
+  </script>
+  <div>
+    <img src="https://i.imgur.com/3r5nIjn.png" class="bottom-static">
+    <img src="https://i.imgur.com/lBUNUiD.png" class="bottom-static">
+    <img src="https://i.imgur.com/FDOfZnS.png" class="bottom-static">
+  </div>
+  <div class="emoji">💞</div>
+  <footer>
+    Con todo mi amor, Derek – 04 de agosto del 2025
+  </footer>
+</body>
+</html>
